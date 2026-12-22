@@ -188,9 +188,28 @@ async function loadJobs() {
                 ["තත්ත්වය", job.status]
             ];
 
+            // Customer details + Call Button
             fields.forEach(([label, value]) => {
                 const line = document.createElement("p");
+
                 line.textContent = `${label}: ${value || "-"}`;
+
+                if (label === "දුරකථන අංකය" && value) {
+                    const callLink = document.createElement("a");
+
+                    const safePhone = String(value).replace(/[^\d+]/g, "");
+
+                    callLink.href = `tel:${safePhone}`;
+                    callLink.textContent = " 📞 Call";
+                    callLink.style.display = "inline-block";
+                    callLink.style.marginLeft = "10px";
+                    callLink.style.color = "#16a34a";
+                    callLink.style.fontWeight = "bold";
+                    callLink.style.textDecoration = "none";
+
+                    line.appendChild(callLink);
+                }
+
                 details.appendChild(line);
             });
 
