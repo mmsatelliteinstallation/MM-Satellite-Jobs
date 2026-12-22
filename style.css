@@ -1,0 +1,174 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(135deg, #073b75, #0875c9);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 14px;
+}
+
+.container {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.container h2 {
+    color: #07549b;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.container p {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #64748b;
+}
+
+label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #0875c9;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 8px;
+    background: #0875c9;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #07549b;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        width: 94%;
+        padding: 20px;
+        margin: 20px auto;
+    }
+}
+
+/* Admin Dashboard */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.stats p {
+    background: #eaf4ff;
+    padding: 18px 10px;
+    border-radius: 10px;
+    text-align: center;
+    color: #07549b;
+}
+
+.stats strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+#dashboardPage h3 {
+    margin: 25px 0 15px;
+    color: #07549b;
+}
+
+.job-card {
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.job-card p {
+    text-align: left;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.job-card button {
+    background: #16a34a;
+    margin-top: 15px;
+}
+
+.job-card button:hover {
+    background: #15803d;
+}
+
+#logoutBtn {
+    background: #dc2626;
+}
+
+#logoutBtn:hover {
+    background: #b91c1c;
+}
+
+[hidden] {
+    display: none !important;
+}

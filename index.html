@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM Satellite installation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>MM Satellite Installation</h1>
+        <p>ඔබට අවශ්‍ය සැටලයිට් සේවාව පහසුවෙන් ලබාගන්න</p>
+    </header>
+
+    <main class="container">
+        <h2>සේවාවක් ඉල්ලුම් කරන්න</h2>
+        <p>කරුණාකර පහත විස්තර පුරවා එවන්න.</p>
+
+        <form id="jobForm">
+
+            <label>ඔබගේ නම</label>
+            <input type="text" id="customerName"
+                   placeholder="ඔබගේ සම්පූර්ණ නම"
+                   required>
+
+            <label>දුරකථන අංකය</label>
+            <input type="tel" id="phone"
+                   placeholder="07XXXXXXXX"
+                   required>
+
+            <label>ඔබ පදිංචි ප්‍රදේශය / ගම</label>
+            <input type="text" id="town"
+                   placeholder="ගම හෝ නගරය"
+                   required>
+
+            <label>අවශ්‍ය සේවාව</label>
+            <select id="jobType" required>
+                <option value="">සේවාව තෝරන්න</option>
+                <option>අලුතින් සැටලයිට් සවි කිරීම</option>
+                <option>සැටලයිට් අලුත්වැඩියාව</option>
+                <option>සිග්නල් ගැටලු විසඳීම</option>
+                <option>ඩිකෝඩර් සම්බන්ධ ගැටලු</option>
+                <option>වෙනත් සේවාවක්</option>
+            </select>
+
+            <label>අවශ්‍යතාවය පිළිබඳ විස්තර</label>
+            <textarea id="description"
+                      rows="4"
+                      placeholder="ඔබට අවශ්‍ය සේවාව පිළිබඳ විස්තරයක් ලියන්න..."></textarea>
+
+            <button type="submit">ඉල්ලීම යොමු කරන්න</button>
+
+        </form>
+
+        <p id="message"></p>
+    </main>
+
+    <footer>
+        <p>MM Satellite Installation</p>
+        <p>දුරකථන: 072-4435490</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

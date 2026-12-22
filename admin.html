@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MM Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>MM Satellite Installation</h1>
+        <p>පරිපාලක පද්ධතිය</p>
+    </header>
+
+    <main class="container">
+
+        <section id="loginPage">
+            <h2>පරිපාලක පිවිසුම</h2>
+
+            <form id="loginForm">
+                <label>විද්‍යුත් තැපැල් ලිපිනය</label>
+                <input type="email" id="adminEmail" required>
+
+                <label>මුරපදය</label>
+                <input type="password" id="adminPassword" required>
+
+                <button type="submit">පිවිසෙන්න</button>
+            </form>
+
+            <p id="loginMessage"></p>
+        </section>
+
+        <section id="dashboardPage" hidden>
+            <h2>පරිපාලක Dashboard</h2>
+
+            <div class="stats">
+                <p>මුළු ඉල්ලීම්: <strong id="totalJobs">0</strong></p>
+                <p>අලුත් ඉල්ලීම්: <strong id="newJobs">0</strong></p>
+                <p>අවසන් කළ වැඩ: <strong id="completedJobs">0</strong></p>
+            </div>
+
+            <h3>පාරිභෝගික ඉල්ලීම්</h3>
+            <div id="jobsList"></div>
+
+            <button id="logoutBtn" type="button">ඉවත් වන්න</button>
+        </section>
+
+    </main>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
