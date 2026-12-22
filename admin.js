@@ -11,6 +11,7 @@ import {
     collection,
     getDocs,
     updateDoc,
+    deleteDoc,
     doc,
     query,
     orderBy
@@ -95,7 +96,34 @@ async function loadJobs() {
             });
 
             card.appendChild(details);
+const deleteButton = document.createElement("button");
 
+deleteButton.textContent = "Delete Job";
+
+deleteButton.style.background = "red";
+deleteButton.style.color = "white";
+
+deleteButton.addEventListener("click", async () => {
+
+    const answer = confirm("මෙම Job එක මකන්නද?");
+
+    if (!answer) return;
+
+    try {
+        await deleteDoc(doc(db, "jobs", jobDoc.id));
+
+        alert("Job එක සාර්ථකව මැකුවා!");
+
+        await loadJobs();
+
+    } catch (error) {
+        alert("Job එක මැකීමට නොහැකි වුණා.");
+        console.error(error);
+    }
+
+});
+
+card.appendChild(deleteButton);
             if (job.status !== "සම්පූර්ණයි") {
                 const button = document.createElement("button");
                 button.textContent = "වැඩ අවසන් කරන්න";
