@@ -36,15 +36,28 @@
             <h2>පරිපාලක Dashboard</h2>
 
             <div class="stats">
-                <p>මුළු ඉල්ලීම්: <strong id="totalJobs">0</strong></p>
-                <p>අලුත් ඉල්ලීම්: <strong id="newJobs">0</strong></p>
-                <p>අවසන් කළ වැඩ: <strong id="completedJobs">0</strong></p>
-            </div>
+    <button type="button" id="allJobsBtn">
+        සියලුම ඉල්ලීම්: <strong id="totalJobs">0</strong>
+    </button>
 
-            <h3>පාරිභෝගික ඉල්ලීම්</h3>
+    <button type="button" id="newJobsBtn">
+        අලුත් ඉල්ලීම්: <strong id="newJobs">0</strong>
+    </button>
+
+    <button type="button" id="completedJobsBtn">
+        අවසන් කළ ඉල්ලීම්: <strong id="completedJobs">0</strong>
+    </button>
+
+    <button type="button" id="trashBtn">
+        ඉවතලූ ඉල්ලීම්: <strong id="trashCount">0</strong>
+    </button>
+</div>
+
+            <h3 id="jobsHeading">All Jobs</h3>
+
             <div id="jobsList"></div>
 
-            <button id="logoutBtn" type="button">ඉවත් වන්න</button>
+            <button id="logoutBtn" type="button">Log Out</button>
         </section>
 
     </main>
