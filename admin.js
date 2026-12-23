@@ -2,6 +2,13 @@
 import { auth, db } from "./firebase.js";
 
 import {
+    getMessaging,
+    getToken
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging.js";
+
+import { app } from "./firebase.js";
+
+import {
     signInWithEmailAndPassword,
     signOut,
     onAuthStateChanged
@@ -17,6 +24,48 @@ import {
     orderBy,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+const messaging = getMessaging(app);
+
+const notificationButton =
+    document.getElementById("enableNotificationsBtn");
+
+const notificationMessage =
+    document.getElementById("notificationMessage");
+
+notificationButton.addEventListener("click", async () => {
+    try {
+        const permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            notificationMessage.textContent =
+                "Notification අවසරය ලබාදී නැහැ.";
+            return;
+        }
+
+        const registration = await navigator.serviceWorker.register(
+            "/MM-Satellite-Jobs/firebase-messaging-sw.js"
+        );
+
+        const token = await getToken(messaging, {
+            vapidKey: "BH97wXJ8SyLyWeIdJPykr_Z6DKMH3BzWR6YN7KH1-6qWo-B5zbaBOb4LJ7YEoLlEb_1YjJTfXQ1EO9krSkCTjjk",
+            serviceWorkerRegistration: registration
+        });
+
+        if (!token) {
+            throw new Error("FCM Token ලබාගත නොහැක.");
+        }
+
+        console.log("FCM Token ලබාගත්තා.");
+
+        notificationMessage.textContent =
+            "Notification සක්‍රිය කිරීමේ පළමු පියවර සාර්ථකයි.";
+
+    } catch (error) {
+        console.error(error);
+        notificationMessage.textContent =
+            "ගැටලුවක් ඇතිවුණා. නැවත උත්සාහ කරන්න.";
+    }
+});
 
 const loginPage = document.getElementById("loginPage");
 const dashboardPage = document.getElementById("dashboardPage");
