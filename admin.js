@@ -55,7 +55,7 @@ notificationButton.addEventListener("click", async () => {
             throw new Error("FCM Token ලබාගත නොහැක.");
         }
 
-        console.log("FCM Token ලබාගත්තා.");
+        console.log("FCM TOKEN:", token);
 
         notificationMessage.textContent =
             "Notification සක්‍රිය කිරීමේ පළමු පියවර සාර්ථකයි.";
