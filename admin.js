@@ -1,12 +1,10 @@
 
-import { auth, db } from "./firebase.js";
+import { auth, db, app } from "./firebase.js";
 
 import {
     getMessaging,
     getToken
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging.js";
-
-import { app } from "./firebase.js";
 
 import {
     signInWithEmailAndPassword,
@@ -22,8 +20,10 @@ import {
     doc,
     query,
     orderBy,
-    serverTimestamp
+    serverTimestamp,
+    setDoc
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
 const messaging = getMessaging(app);
 
 const notificationButton =
@@ -32,8 +32,15 @@ const notificationButton =
 const notificationMessage =
     document.getElementById("notificationMessage");
 
+// Enable and save notification token
 notificationButton.addEventListener("click", async () => {
     try {
+        if (!auth.currentUser) {
+            notificationMessage.textContent =
+                "පළමුව Admin Login වන්න.";
+            return;
+        }
+
         const permission = await Notification.requestPermission();
 
         if (permission !== "granted") {
@@ -47,7 +54,7 @@ notificationButton.addEventListener("click", async () => {
         );
 
         const token = await getToken(messaging, {
-            vapidKey: "BH97wXJ8SyLyWeIdJPykr_Z6DKMH3BzWR6YN7KH1-6qWo-B5zbaBOb4LJ7YEoLlEb_1YjJTfXQ1EO9krSkCTjjk",
+            vapidKey: "BKMH3BzWR6YN7KH1-6qWo-B5zbaBOb4LJ7YEoLlEb_1YjJTfXQ1EO9krSkCTjjk",
             serviceWorkerRegistration: registration
         });
 
@@ -55,15 +62,21 @@ notificationButton.addEventListener("click", async () => {
             throw new Error("FCM Token ලබාගත නොහැක.");
         }
 
-        console.log("FCM TOKEN:", token);
+        await setDoc(
+            doc(db, "adminTokens", auth.currentUser.uid),
+            {
+                token: token,
+                updatedAt: serverTimestamp()
+            }
+        );
 
         notificationMessage.textContent =
-            "Notification සක්‍රිය කිරීමේ පළමු පියවර සාර්ථකයි.";
+            "සාර්ථකයි! Phone Notification Token එක Save වුණා.";
 
     } catch (error) {
         console.error(error);
         notificationMessage.textContent =
-            "ගැටලුවක් ඇතිවුණා. නැවත උත්සාහ කරන්න.";
+            "ගැටලුවක් ඇතිවුණා: " + error.message;
     }
 });
 
@@ -179,7 +192,6 @@ async function loadJobs() {
             item => item.data.status === "සම්පූර්ණයි"
         );
 
-        // Update counters
         document.getElementById("totalJobs").textContent =
             activeJobs.length;
 
@@ -192,7 +204,6 @@ async function loadJobs() {
         document.getElementById("trashCount").textContent =
             deletedJobs.length;
 
-        // Select jobs according to clicked button
         let selectedJobs = [];
         let heading = "";
 
@@ -237,7 +248,6 @@ async function loadJobs() {
                 ["තත්ත්වය", job.status]
             ];
 
-            // Customer details + Call Button
             fields.forEach(([label, value]) => {
                 const line = document.createElement("p");
 
@@ -266,7 +276,6 @@ async function loadJobs() {
 
             if (currentView === "trash") {
 
-                // Restore
                 const restoreButton = document.createElement("button");
                 restoreButton.type = "button";
                 restoreButton.textContent = "Restore";
@@ -290,7 +299,6 @@ async function loadJobs() {
 
                 card.appendChild(restoreButton);
 
-                // Permanently Delete
                 const permanentButton = document.createElement("button");
                 permanentButton.type = "button";
                 permanentButton.textContent = "Permanently Delete";
@@ -316,7 +324,6 @@ async function loadJobs() {
 
             } else {
 
-                // Move to Trash
                 const deleteButton = document.createElement("button");
                 deleteButton.type = "button";
                 deleteButton.textContent = "Delete Job";
@@ -346,7 +353,6 @@ async function loadJobs() {
 
                 card.appendChild(deleteButton);
 
-                // Complete job
                 if (job.status !== "සම්පූර්ණයි") {
                     const completeButton = document.createElement("button");
                     completeButton.type = "button";
