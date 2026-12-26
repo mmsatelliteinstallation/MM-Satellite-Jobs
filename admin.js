@@ -41,6 +41,11 @@ let knownNewJobIds = new Set(
     JSON.parse(localStorage.getItem("knownNewJobIds") || "[]")
 );
 
+// Already notified pending jobs
+let notifiedPendingJobs = new Set(
+    JSON.parse(localStorage.getItem("notifiedPendingJobs") || "[]")
+);
+
 const FIVE_DAYS = 5 * 24 * 60 * 60 * 1000;
 
 // Job stage
@@ -51,9 +56,7 @@ function getJobStage(job) {
 }
 
 // Show notification
-function showJobNotifications(count) {
-    if (count <= 0) return;
-
+function showJobNotifications(message) {
     let area = document.getElementById("jobNotifications");
 
     if (!area) {
@@ -72,7 +75,7 @@ function showJobNotifications(count) {
 
     const box = document.createElement("div");
 
-    box.textContent = `🔔 අලුත් Job ${count}ක් ලැබී ඇත!`;
+    box.textContent = message;
     box.style.background = "#e0f2fe";
     box.style.padding = "12px";
     box.style.borderRadius = "8px";
@@ -330,7 +333,6 @@ function renderJobCard(item) {
 
     if (currentView === "trash") {
 
-        // Restore button
         const restoreButton = document.createElement("button");
 
         restoreButton.type = "button";
@@ -342,7 +344,6 @@ function renderJobCard(item) {
 
         card.appendChild(restoreButton);
 
-        // Permanently Delete button
         const permanentButton = document.createElement("button");
 
         permanentButton.type = "button";
@@ -360,7 +361,6 @@ function renderJobCard(item) {
 
         const stage = getJobStage(job);
 
-        // New job: date picker and pending button
         if (stage === "new") {
             const dateInput = document.createElement("input");
 
@@ -383,7 +383,6 @@ function renderJobCard(item) {
             card.appendChild(pendingButton);
         }
 
-        // New or pending job: Complete button
         if (stage !== "completed") {
             const noteInput = document.createElement("textarea");
 
@@ -406,7 +405,6 @@ function renderJobCard(item) {
             card.appendChild(completeButton);
         }
 
-        // Delete button
         const deleteButton = document.createElement("button");
 
         deleteButton.type = "button";
@@ -430,15 +428,15 @@ function checkNewJobs(newJobs) {
 
     const savedIds = localStorage.getItem("knownNewJobIds");
 
-    // First-ever installation: save current jobs as baseline
-    // Do not notify for old jobs.
     if (savedIds !== null) {
         const unseenJobs = currentNewJobIds.filter(
             id => !knownNewJobIds.has(id)
         );
 
         if (unseenJobs.length > 0) {
-            showJobNotifications(unseenJobs.length);
+            showJobNotifications(
+                `🔔 අලුත් Job ${unseenJobs.length}ක් ලැබී ඇත!`
+            );
         }
     }
 
@@ -452,10 +450,41 @@ function checkNewJobs(newJobs) {
     );
 }
 
+// Check pending jobs scheduled for today
+function checkDuePendingJobs(pendingJobs) {
+
+    const today = new Date();
+
+    const todayString =
+        `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+    pendingJobs.forEach(item => {
+
+        const job = item.data;
+        const jobId = item.id;
+
+        if (job.scheduledDate !== todayString) return;
+
+        const notificationKey = `${jobId}_${todayString}`;
+
+        if (notifiedPendingJobs.has(notificationKey)) return;
+
+        showJobNotifications(
+            `🔔 අද වැඩ කිරීමට නියමිත Job එකක් තිබේ! ${job.customerName || ""}`
+        );
+
+        notifiedPendingJobs.add(notificationKey);
+
+        localStorage.setItem(
+            "notifiedPendingJobs",
+            JSON.stringify([...notifiedPendingJobs])
+        );
+    });
+}
+
 // Load jobs
 async function loadJobs() {
 
-    // Prevent overlapping loads
     if (loadInProgress) {
         loadAgain = true;
         return;
@@ -508,7 +537,7 @@ async function loadJobs() {
             item => getJobStage(item.data) === "completed"
         );
 
-        // Update dashboard counts
+        // Dashboard counts
         document.getElementById("totalJobs").textContent =
             activeJobs.length;
 
@@ -524,8 +553,9 @@ async function loadJobs() {
         document.getElementById("trashCount").textContent =
             deletedJobs.length;
 
-        // Check for new Jobs
+        // Notifications
         checkNewJobs(newJobs);
+        checkDuePendingJobs(pendingJobs);
 
         // Select view
         let selectedJobs = [];
