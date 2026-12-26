@@ -1,4 +1,3 @@
-
 import { auth, db } from "./firebase.js";
 
 import {
@@ -71,9 +70,7 @@ async function removeExpiredJobs(snapshot) {
     for (const jobDoc of snapshot.docs) {
         const job = jobDoc.data();
 
-        if (job.isDeleted !== true || !job.deletedAt) {
-            continue;
-        }
+        if (job.isDeleted !== true || !job.deletedAt) continue;
 
         const deletedTime = job.deletedAt.toMillis
             ? job.deletedAt.toMillis()
@@ -81,13 +78,12 @@ async function removeExpiredJobs(snapshot) {
 
         if (Number.isFinite(deletedTime) &&
             now - deletedTime >= FIVE_DAYS) {
-
             await deleteDoc(doc(db, "jobs", jobDoc.id));
         }
     }
 }
 
-// Load and display jobs
+// Load jobs
 async function loadJobs() {
     jobsList.replaceChildren();
     jobsList.textContent = "Loading...";
@@ -130,20 +126,11 @@ async function loadJobs() {
             item => item.data.status === "සම්පූර්ණයි"
         );
 
-        // Update counters
-        document.getElementById("totalJobs").textContent =
-            activeJobs.length;
+        document.getElementById("totalJobs").textContent = activeJobs.length;
+        document.getElementById("newJobs").textContent = newJobs.length;
+        document.getElementById("completedJobs").textContent = completedJobs.length;
+        document.getElementById("trashCount").textContent = deletedJobs.length;
 
-        document.getElementById("newJobs").textContent =
-            newJobs.length;
-
-        document.getElementById("completedJobs").textContent =
-            completedJobs.length;
-
-        document.getElementById("trashCount").textContent =
-            deletedJobs.length;
-
-        // Select jobs according to clicked button
         let selectedJobs = [];
         let heading = "";
 
@@ -162,7 +149,6 @@ async function loadJobs() {
         }
 
         document.getElementById("jobsHeading").textContent = heading;
-
         jobsList.replaceChildren();
 
         if (selectedJobs.length === 0) {
@@ -188,20 +174,16 @@ async function loadJobs() {
                 ["තත්ත්වය", job.status]
             ];
 
-            // Customer details + Call Button
             fields.forEach(([label, value]) => {
                 const line = document.createElement("p");
-
                 line.textContent = `${label}: ${value || "-"}`;
 
                 if (label === "දුරකථන අංකය" && value) {
                     const callLink = document.createElement("a");
-
                     const safePhone = String(value).replace(/[^\d+]/g, "");
 
                     callLink.href = `tel:${safePhone}`;
                     callLink.textContent = " 📞 Call";
-                    callLink.style.display = "inline-block";
                     callLink.style.marginLeft = "10px";
                     callLink.style.color = "#16a34a";
                     callLink.style.fontWeight = "bold";
@@ -212,6 +194,15 @@ async function loadJobs() {
 
                 details.appendChild(line);
             });
+
+            // Show completion note in completed jobs
+            if (job.status === "සම්පූර්ණයි" && job.completionNote) {
+                const note = document.createElement("p");
+                note.textContent = `වැඩ කළ ආකාරය: ${job.completionNote}`;
+                note.style.color = "#07549b";
+                note.style.fontWeight = "bold";
+                details.appendChild(note);
+            }
 
             card.appendChild(details);
 
@@ -275,9 +266,7 @@ async function loadJobs() {
                 deleteButton.style.color = "white";
 
                 deleteButton.addEventListener("click", async () => {
-                    if (!confirm("මෙම Job එක ඉවතලූ ඉල්ලීම් වෙත යවන්නද?")) {
-                        return;
-                    }
+                    if (!confirm("මෙම Job එක ඉවතලූ ඉල්ලීම් වෙත යවන්නද?")) return;
 
                     deleteButton.disabled = true;
 
@@ -297,8 +286,16 @@ async function loadJobs() {
 
                 card.appendChild(deleteButton);
 
-                // Complete job
+                // Complete job with optional note
                 if (job.status !== "සම්පූර්ණයි") {
+                    const noteInput = document.createElement("textarea");
+                    noteInput.placeholder = "වැඩ කළ ආකාරය මෙහි ලියන්න (අනිවාර්ය නැත)";
+                    noteInput.rows = 3;
+                    noteInput.style.width = "100%";
+                    noteInput.style.marginTop = "10px";
+
+                    card.appendChild(noteInput);
+
                     const completeButton = document.createElement("button");
                     completeButton.type = "button";
                     completeButton.textContent = "වැඩ අවසන් කරන්න";
@@ -308,7 +305,8 @@ async function loadJobs() {
 
                         try {
                             await updateDoc(doc(db, "jobs", jobId), {
-                                status: "සම්පූර්ණයි"
+                                status: "සම්පූර්ණයි",
+                                completionNote: noteInput.value.trim()
                             });
 
                             await loadJobs();
