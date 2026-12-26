@@ -196,3 +196,11 @@ footer {
     min-height: 75px;
     font-size: 14px;
 }
+#logoutBtn {
+    width: auto;
+    display: block;
+    margin: 20px auto;
+    padding: 8px 20px;
+    font-size: 13px;
+    border-radius: 6px;
+}
