@@ -31,7 +31,13 @@ const completedJobsBtn = document.getElementById("completedJobsBtn");
 const trashBtn = document.getElementById("trashBtn");
 
 let currentView = "new";
-let showStartupNotifications = true;
+
+let knownNewJobIds = new Set(
+    JSON.parse(localStorage.getItem("knownNewJobIds") || "[]")
+);
+
+let firstJobsLoad = true;
+let jobsRefreshTimer = null;
 
 const FIVE_DAYS = 5 * 24 * 60 * 60 * 1000;
 
@@ -42,18 +48,10 @@ function getJobStage(job) {
     return "new";
 }
 
-// Local date in YYYY-MM-DD format
-function getTodayDate() {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
+// Show notification
+function showJobNotifications(count) {
+    if (count <= 0) return;
 
-    return `${year}-${month}-${day}`;
-}
-
-// Startup notifications
-function showJobNotifications(newCount, pendingTodayCount) {
     let area = document.getElementById("jobNotifications");
 
     if (!area) {
@@ -67,32 +65,19 @@ function showJobNotifications(newCount, pendingTodayCount) {
 
     area.replaceChildren();
 
-    function addNotification(message, background) {
-        const box = document.createElement("div");
+    const box = document.createElement("div");
 
-        box.textContent = "🔔 " + message;
-        box.style.background = background;
-        box.style.padding = "12px";
-        box.style.marginBottom = "8px";
-        box.style.borderRadius = "8px";
-        box.style.fontWeight = "bold";
+    box.textContent = `🔔 අලුත් Job ${count}ක් ලැබී ඇත!`;
+    box.style.background = "#e0f2fe";
+    box.style.padding = "12px";
+    box.style.borderRadius = "8px";
+    box.style.fontWeight = "bold";
 
-        area.appendChild(box);
-    }
+    area.appendChild(box);
 
-    if (newCount > 0) {
-        addNotification(
-            `අලුත් ඉල්ලීම් ${newCount}ක් තිබේ.`,
-            "#e0f2fe"
-        );
-    }
-
-    if (pendingTodayCount > 0) {
-        addNotification(
-            `අද දිනයට පොරොත්තු වැඩ ${pendingTodayCount}ක් තිබේ.`,
-            "#dcfce7"
-        );
-    }
+    setTimeout(() => {
+        area.replaceChildren();
+    }, 5000);
 }
 
 // Login
@@ -120,12 +105,26 @@ onAuthStateChanged(auth, async (user) => {
         dashboardPage.hidden = false;
 
         currentView = "new";
-        showStartupNotifications = true;
+        firstJobsLoad = true;
 
         await loadJobs();
+
+        if (jobsRefreshTimer) {
+            clearInterval(jobsRefreshTimer);
+        }
+
+        jobsRefreshTimer = setInterval(() => {
+            loadJobs();
+        }, 30000);
+
     } else {
         loginPage.hidden = false;
         dashboardPage.hidden = true;
+
+        if (jobsRefreshTimer) {
+            clearInterval(jobsRefreshTimer);
+            jobsRefreshTimer = null;
+        }
     }
 });
 
@@ -216,6 +215,7 @@ async function completeJob(jobId, noteInput, button) {
         });
 
         await loadJobs();
+
     } catch (error) {
         console.error(error);
         alert("යාවත්කාලීන කිරීම අසාර්ථකයි.");
@@ -239,6 +239,7 @@ async function sendToPending(jobId, dateInput, button) {
         });
 
         await loadJobs();
+
     } catch (error) {
         console.error(error);
         alert("පොරොත්තු ඉල්ලීම් වෙත යැවීමට නොහැකි වුණා.");
@@ -259,6 +260,7 @@ async function moveToTrash(jobId, button) {
         });
 
         await loadJobs();
+
     } catch (error) {
         console.error(error);
         alert("Job එක ඉවතලීමට නොහැකි වුණා.");
@@ -277,6 +279,7 @@ function renderJobCard(item) {
     card.appendChild(createJobDetails(job));
 
     if (currentView === "trash") {
+
         // Restore
         const restoreButton = document.createElement("button");
         restoreButton.type = "button";
@@ -292,6 +295,7 @@ function renderJobCard(item) {
                 });
 
                 await loadJobs();
+
             } catch (error) {
                 console.error(error);
                 alert("Restore කිරීම අසාර්ථකයි.");
@@ -316,6 +320,7 @@ function renderJobCard(item) {
             try {
                 await deleteDoc(doc(db, "jobs", jobId));
                 await loadJobs();
+
             } catch (error) {
                 console.error(error);
                 alert("මැකීම අසාර්ථකයි.");
@@ -441,21 +446,34 @@ async function loadJobs() {
         document.getElementById("completedJobs").textContent = completedJobs.length;
         document.getElementById("trashCount").textContent = deletedJobs.length;
 
-        // Startup notifications - only after login
-        if (showStartupNotifications) {
-            const today = getTodayDate();
+        // Detect new jobs and notify only once
+        const currentNewJobIds = newJobs.map(item => item.id);
 
-            const pendingTodayCount = pendingJobs.filter(
-                item => item.data.scheduledDate === today
-            ).length;
+        if (firstJobsLoad) {
+            currentNewJobIds.forEach(id => {
+                knownNewJobIds.add(id);
+            });
 
-            showJobNotifications(
-                newJobs.length,
-                pendingTodayCount
+            firstJobsLoad = false;
+
+        } else {
+            const unseenJobs = currentNewJobIds.filter(
+                id => !knownNewJobIds.has(id)
             );
 
-            showStartupNotifications = false;
+            if (unseenJobs.length > 0) {
+                showJobNotifications(unseenJobs.length);
+            }
+
+            currentNewJobIds.forEach(id => {
+                knownNewJobIds.add(id);
+            });
         }
+
+        localStorage.setItem(
+            "knownNewJobIds",
+            JSON.stringify([...knownNewJobIds])
+        );
 
         // Select view
         let selectedJobs = [];
@@ -464,15 +482,19 @@ async function loadJobs() {
         if (currentView === "all") {
             selectedJobs = activeJobs;
             heading = "සියලුම ඉල්ලීම්";
+
         } else if (currentView === "new") {
             selectedJobs = newJobs;
             heading = "අලුත් ඉල්ලීම්";
+
         } else if (currentView === "pending") {
             selectedJobs = pendingJobs;
             heading = "පොරොත්තු ඉල්ලීම්";
+
         } else if (currentView === "completed") {
             selectedJobs = completedJobs;
             heading = "අවසන් කළ ඉල්ලීම්";
+
         } else if (currentView === "trash") {
             selectedJobs = deletedJobs;
             heading = "ඉවතලූ ඉල්ලීම්";
