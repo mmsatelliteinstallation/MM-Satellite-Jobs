@@ -31,13 +31,68 @@ const completedJobsBtn = document.getElementById("completedJobsBtn");
 const trashBtn = document.getElementById("trashBtn");
 
 let currentView = "new";
+let showStartupNotifications = true;
 
 const FIVE_DAYS = 5 * 24 * 60 * 60 * 1000;
 
+// Job stage
 function getJobStage(job) {
     if (job.status === "සම්පූර්ණයි") return "completed";
     if (job.jobStage === "pending") return "pending";
     return "new";
+}
+
+// Local date in YYYY-MM-DD format
+function getTodayDate() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+// Startup notifications
+function showJobNotifications(newCount, pendingTodayCount) {
+    let area = document.getElementById("jobNotifications");
+
+    if (!area) {
+        area = document.createElement("div");
+        area.id = "jobNotifications";
+        area.style.margin = "15px 0";
+
+        const heading = document.getElementById("jobsHeading");
+        heading.parentNode.insertBefore(area, heading);
+    }
+
+    area.replaceChildren();
+
+    function addNotification(message, background) {
+        const box = document.createElement("div");
+
+        box.textContent = "🔔 " + message;
+        box.style.background = background;
+        box.style.padding = "12px";
+        box.style.marginBottom = "8px";
+        box.style.borderRadius = "8px";
+        box.style.fontWeight = "bold";
+
+        area.appendChild(box);
+    }
+
+    if (newCount > 0) {
+        addNotification(
+            `අලුත් ඉල්ලීම් ${newCount}ක් තිබේ.`,
+            "#e0f2fe"
+        );
+    }
+
+    if (pendingTodayCount > 0) {
+        addNotification(
+            `අද දිනයට පොරොත්තු වැඩ ${pendingTodayCount}ක් තිබේ.`,
+            "#dcfce7"
+        );
+    }
 }
 
 // Login
@@ -63,7 +118,10 @@ onAuthStateChanged(auth, async (user) => {
     if (user) {
         loginPage.hidden = true;
         dashboardPage.hidden = false;
+
         currentView = "new";
+        showStartupNotifications = true;
+
         await loadJobs();
     } else {
         loginPage.hidden = false;
@@ -208,6 +266,127 @@ async function moveToTrash(jobId, button) {
     }
 }
 
+// Render job card
+function renderJobCard(item) {
+    const job = item.data;
+    const jobId = item.id;
+
+    const card = document.createElement("div");
+    card.className = "job-card";
+
+    card.appendChild(createJobDetails(job));
+
+    if (currentView === "trash") {
+        // Restore
+        const restoreButton = document.createElement("button");
+        restoreButton.type = "button";
+        restoreButton.textContent = "Restore";
+
+        restoreButton.addEventListener("click", async () => {
+            restoreButton.disabled = true;
+
+            try {
+                await updateDoc(doc(db, "jobs", jobId), {
+                    isDeleted: false,
+                    deletedAt: null
+                });
+
+                await loadJobs();
+            } catch (error) {
+                console.error(error);
+                alert("Restore කිරීම අසාර්ථකයි.");
+                restoreButton.disabled = false;
+            }
+        });
+
+        card.appendChild(restoreButton);
+
+        // Permanently Delete
+        const permanentButton = document.createElement("button");
+        permanentButton.type = "button";
+        permanentButton.textContent = "Permanently Delete";
+        permanentButton.style.background = "red";
+        permanentButton.style.color = "white";
+
+        permanentButton.addEventListener("click", async () => {
+            if (!confirm("මෙම Job එක සදහටම මකන්නද?")) return;
+
+            permanentButton.disabled = true;
+
+            try {
+                await deleteDoc(doc(db, "jobs", jobId));
+                await loadJobs();
+            } catch (error) {
+                console.error(error);
+                alert("මැකීම අසාර්ථකයි.");
+                permanentButton.disabled = false;
+            }
+        });
+
+        card.appendChild(permanentButton);
+
+    } else {
+        const stage = getJobStage(job);
+
+        // New job: date picker and pending button
+        if (stage === "new") {
+            const dateInput = document.createElement("input");
+            dateInput.type = "date";
+            dateInput.style.display = "block";
+            dateInput.style.marginTop = "10px";
+            dateInput.style.padding = "8px";
+
+            card.appendChild(dateInput);
+
+            const pendingButton = document.createElement("button");
+            pendingButton.type = "button";
+            pendingButton.textContent = "පොරොත්තු වෙත යවන්න";
+
+            pendingButton.addEventListener("click", () => {
+                sendToPending(jobId, dateInput, pendingButton);
+            });
+
+            card.appendChild(pendingButton);
+        }
+
+        // New or pending job: allow direct completion
+        if (stage !== "completed") {
+            const noteInput = document.createElement("textarea");
+            noteInput.placeholder = "වැඩ කළ ආකාරය මෙහි ලියන්න (අනිවාර්ය නැත)";
+            noteInput.rows = 3;
+            noteInput.style.width = "100%";
+            noteInput.style.marginTop = "10px";
+
+            card.appendChild(noteInput);
+
+            const completeButton = document.createElement("button");
+            completeButton.type = "button";
+            completeButton.textContent = "වැඩ අවසන් කරන්න";
+
+            completeButton.addEventListener("click", () => {
+                completeJob(jobId, noteInput, completeButton);
+            });
+
+            card.appendChild(completeButton);
+        }
+
+        // Delete button
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete Job";
+        deleteButton.style.background = "red";
+        deleteButton.style.color = "white";
+
+        deleteButton.addEventListener("click", () => {
+            moveToTrash(jobId, deleteButton);
+        });
+
+        card.appendChild(deleteButton);
+    }
+
+    jobsList.appendChild(card);
+}
+
 // Load jobs
 async function loadJobs() {
     jobsList.replaceChildren();
@@ -255,12 +434,30 @@ async function loadJobs() {
             item => getJobStage(item.data) === "completed"
         );
 
+        // Update counts
         document.getElementById("totalJobs").textContent = activeJobs.length;
         document.getElementById("newJobs").textContent = newJobs.length;
         document.getElementById("pendingJobs").textContent = pendingJobs.length;
         document.getElementById("completedJobs").textContent = completedJobs.length;
         document.getElementById("trashCount").textContent = deletedJobs.length;
 
+        // Startup notifications - only after login
+        if (showStartupNotifications) {
+            const today = getTodayDate();
+
+            const pendingTodayCount = pendingJobs.filter(
+                item => item.data.scheduledDate === today
+            ).length;
+
+            showJobNotifications(
+                newJobs.length,
+                pendingTodayCount
+            );
+
+            showStartupNotifications = false;
+        }
+
+        // Select view
         let selectedJobs = [];
         let heading = "";
 
@@ -315,122 +512,6 @@ async function loadJobs() {
         }
 
         selectedJobs.forEach(renderJobCard);
-
-        function renderJobCard(item) {
-            const job = item.data;
-            const jobId = item.id;
-            const card = document.createElement("div");
-            card.className = "job-card";
-
-            card.appendChild(createJobDetails(job));
-
-            if (currentView === "trash") {
-                const restoreButton = document.createElement("button");
-                restoreButton.type = "button";
-                restoreButton.textContent = "Restore";
-
-                restoreButton.addEventListener("click", async () => {
-                    restoreButton.disabled = true;
-
-                    try {
-                        await updateDoc(doc(db, "jobs", jobId), {
-                            isDeleted: false,
-                            deletedAt: null
-                        });
-
-                        await loadJobs();
-                    } catch (error) {
-                        console.error(error);
-                        alert("Restore කිරීම අසාර්ථකයි.");
-                        restoreButton.disabled = false;
-                    }
-                });
-
-                card.appendChild(restoreButton);
-
-                const permanentButton = document.createElement("button");
-                permanentButton.type = "button";
-                permanentButton.textContent = "Permanently Delete";
-                permanentButton.style.background = "red";
-                permanentButton.style.color = "white";
-
-                permanentButton.addEventListener("click", async () => {
-                    if (!confirm("මෙම Job එක සදහටම මකන්නද?")) return;
-
-                    permanentButton.disabled = true;
-
-                    try {
-                        await deleteDoc(doc(db, "jobs", jobId));
-                        await loadJobs();
-                    } catch (error) {
-                        console.error(error);
-                        alert("මැකීම අසාර්ථකයි.");
-                        permanentButton.disabled = false;
-                    }
-                });
-
-                card.appendChild(permanentButton);
-            } else {
-                const stage = getJobStage(job);
-
-                // New job: date picker and pending button
-                if (stage === "new") {
-                    const dateInput = document.createElement("input");
-                    dateInput.type = "date";
-                    dateInput.style.display = "block";
-                    dateInput.style.marginTop = "10px";
-                    dateInput.style.padding = "8px";
-
-                    card.appendChild(dateInput);
-
-                    const pendingButton = document.createElement("button");
-                    pendingButton.type = "button";
-                    pendingButton.textContent = "පොරොත්තු වෙත යවන්න";
-
-                    pendingButton.addEventListener("click", () => {
-                        sendToPending(jobId, dateInput, pendingButton);
-                    });
-
-                    card.appendChild(pendingButton);
-                }
-
-                // Pending or new job: allow direct completion
-                if (stage !== "completed") {
-                    const noteInput = document.createElement("textarea");
-                    noteInput.placeholder = "වැඩ කළ ආකාරය මෙහි ලියන්න (අනිවාර්ය නැත)";
-                    noteInput.rows = 3;
-                    noteInput.style.width = "100%";
-                    noteInput.style.marginTop = "10px";
-
-                    card.appendChild(noteInput);
-
-                    const completeButton = document.createElement("button");
-                    completeButton.type = "button";
-                    completeButton.textContent = "වැඩ අවසන් කරන්න";
-
-                    completeButton.addEventListener("click", () => {
-                        completeJob(jobId, noteInput, completeButton);
-                    });
-
-                    card.appendChild(completeButton);
-                }
-
-                // Delete button comes after pending / completion actions
-                const deleteButton = document.createElement("button");
-                deleteButton.type = "button";
-                deleteButton.textContent = "Delete Job";
-                deleteButton.style.background = "red";
-                deleteButton.style.color = "white";
-
-                deleteButton.addEventListener("click", () => {
-                    moveToTrash(jobId, deleteButton);
-                });
-
-                card.appendChild(deleteButton);
-            }
-
-            jobsList.appendChild(card);
-        }
 
     } catch (error) {
         console.error(error);
