@@ -55,20 +55,24 @@ function getJobStage(job) {
     return "new";
 }
 
-// Show notification
+// Show notification at TOP of screen
 function showJobNotifications(message) {
+
     let area = document.getElementById("jobNotifications");
 
     if (!area) {
         area = document.createElement("div");
         area.id = "jobNotifications";
-        area.style.margin = "15px 0";
 
-        const heading = document.getElementById("jobsHeading");
+        area.style.position = "fixed";
+        area.style.top = "15px";
+        area.style.left = "50%";
+        area.style.transform = "translateX(-50%)";
+        area.style.width = "90%";
+        area.style.maxWidth = "450px";
+        area.style.zIndex = "99999";
 
-        if (!heading || !heading.parentNode) return;
-
-        heading.parentNode.insertBefore(area, heading);
+        document.body.appendChild(area);
     }
 
     area.replaceChildren();
@@ -77,9 +81,12 @@ function showJobNotifications(message) {
 
     box.textContent = message;
     box.style.background = "#e0f2fe";
-    box.style.padding = "12px";
-    box.style.borderRadius = "8px";
+    box.style.color = "#075985";
+    box.style.padding = "15px";
+    box.style.borderRadius = "12px";
     box.style.fontWeight = "bold";
+    box.style.textAlign = "center";
+    box.style.boxShadow = "0 4px 15px rgba(0,0,0,0.2)";
 
     area.appendChild(box);
 
