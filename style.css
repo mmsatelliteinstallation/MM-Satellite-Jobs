@@ -1,7 +1,7 @@
 
-/* =================================
+/* =====================================
    MM SATELLITE ADB - PREMIUM DESIGN
-================================= */
+===================================== */
 
 * {
     margin: 0;
@@ -11,30 +11,33 @@
 }
 
 body {
-    background: #f1f5fb;
-    color: #17233d;
+    background:
+        radial-gradient(ellipse at top left, #1b3158 0%, transparent 45%),
+        linear-gradient(145deg, #080f20, #101b32 55%, #0b1428);
+    color: #eaf1ff;
     min-height: 100vh;
 }
 
 /* HEADER */
 
 header {
-    background: linear-gradient(135deg, #101b35, #1d3d70);
-    color: white;
-    padding: 25px 20px;
+    background: linear-gradient(120deg, #101c35, #172d50);
+    border-bottom: 1px solid rgba(115, 164, 255, 0.18);
+    box-shadow: 0 8px 35px rgba(0,0,0,.3);
+    padding: 28px 18px;
     text-align: center;
-    box-shadow: 0 5px 20px rgba(12, 30, 65, 0.18);
 }
 
 header h1 {
-    font-size: 24px;
+    color: #ffffff;
+    font-size: 25px;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
 }
 
 header p {
-    color: #b9cbea;
-    margin-top: 7px;
+    color: #9db9e8;
+    margin-top: 8px;
     font-size: 14px;
 }
 
@@ -43,20 +46,20 @@ header p {
 .container {
     width: 100%;
     max-width: 950px;
-    margin: 30px auto;
+    margin: 35px auto;
     padding: 0 16px;
 }
 
 /* HEADINGS */
 
 h2 {
-    color: #152d52;
-    font-size: 23px;
-    margin-bottom: 22px;
+    color: #ffffff;
+    font-size: 25px;
+    margin-bottom: 24px;
 }
 
 h3 {
-    color: #152d52;
+    color: #8ec2ff;
     margin: 20px 0;
 }
 
@@ -66,12 +69,15 @@ h3 {
     max-width: 420px;
     margin: 45px auto;
     padding: 30px;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 10px 35px rgba(20, 45, 85, 0.09);
+    background: rgba(25, 43, 72, .96);
+    border: 1px solid rgba(132, 172, 255, .2);
+    border-radius: 22px;
+    box-shadow: 0 18px 55px rgba(0,0,0,.3);
+    color: #ffffff;
 }
 
 #loginPage h2 {
+    color: #ffffff;
     text-align: center;
 }
 
@@ -79,7 +85,7 @@ label {
     display: block;
     margin: 15px 0 7px;
     font-weight: bold;
-    color: #344968;
+    color: #c4d5f2;
 }
 
 input,
@@ -87,21 +93,22 @@ select,
 textarea {
     width: 100%;
     padding: 13px;
-    border: 1px solid #dce5f1;
+    border: 1px solid #344c70;
     border-radius: 10px;
     font-size: 15px;
     outline: none;
-    background: #f8faff;
+    background: #101d34;
+    color: #ffffff;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: #398bff;
-    box-shadow: 0 0 0 3px rgba(57, 139, 255, 0.12);
+    border-color: #4c9aff;
+    box-shadow: 0 0 0 3px rgba(55,135,255,.15);
 }
 
-/* BUTTONS */
+/* GENERAL BUTTONS */
 
 button {
     width: 100%;
@@ -134,333 +141,8 @@ button:active {
 }
 
 #dashboardPage h2 {
-    margin-bottom: 22px;
-}
-
-/* DASHBOARD CARDS */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin: 20px 0 25px;
-}
-
-/* Common card button */
-
-.stats button {
-    position: relative;
-    min-height: 135px;
-    margin: 0;
-    padding: 20px;
-    border: 1px solid rgba(255,255,255,0.8);
-    border-radius: 19px;
-    text-align: left;
-    background: white;
-    color: #203653;
-    box-shadow: 0 7px 22px rgba(30, 55, 90, 0.07);
-    font-size: 15px;
-    font-weight: bold;
-    overflow: hidden;
-}
-
-.stats button::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 5px;
-    height: 100%;
-    background: #398bff;
-}
-
-.stats button strong {
-    display: block;
-    font-size: 32px;
-    margin-top: 13px;
-    color: #1769c2;
-}
-
-/* Individual card colors */
-
-#newJobsBtn {
-    background: linear-gradient(145deg, #ffffff, #eaf3ff);
-}
-
-#newJobsBtn::before {
-    background: #398bff;
-}
-
-#allJobsBtn {
-    background: linear-gradient(145deg, #ffffff, #f0edff);
-}
-
-#allJobsBtn::before {
-    background: #9172e8;
-}
-
-#allJobsBtn strong {
-    color: #8061d5;
-}
-
-#pendingJobsBtn {
-    background: linear-gradient(145deg, #ffffff, #fff5e4);
-}
-
-#pendingJobsBtn::before {
-    background: #efa92f;
-}
-
-#pendingJobsBtn strong {
-    color: #c78312;
-}
-
-#completedJobsBtn {
-    background: linear-gradient(145deg, #ffffff, #e8f8f1);
-}
-
-#completedJobsBtn::before {
-    background: #28b984;
-}
-
-#completedJobsBtn strong {
-    color: #15966a;
-}
-
-#trashBtn {
-    grid-column: 1 / -1;
-    min-height: 95px;
-    background: linear-gradient(145deg, #ffffff, #f3edff);
-}
-
-#trashBtn::before {
-    background: #9270d2;
-}
-
-#trashBtn strong {
-    color: #8061c4;
-}
-
-/* LOGOUT BUTTON */
-
-#logoutBtn {
-    background: linear-gradient(135deg, #e94b55, #bd2635);
-    box-shadow: 0 5px 15px rgba(220, 50, 65, 0.16);
-    max-width: 220px;
-    display: block;
-    margin: 30px auto;
-}
-
-/* JOB LIST PAGE */
-
-#jobsPage {
-    background: white;
-    padding: 22px;
-    border-radius: 20px;
-    box-shadow: 0 8px 28px rgba(30, 55, 90, 0.07);
-}
-
-#jobsPage h2 {
-    margin-top: 22px;
-}
-
-/* BACK BUTTON */
-
-#backToDashboardBtn {
-    width: auto;
-    margin: 0;
-    padding: 11px 17px;
-    background: #eaf2ff;
-    color: #1769c2;
-    box-shadow: none;
-}
-
-#backToDashboardBtn:hover {
-    background: #dceaff;
-}
-
-/* JOB CARDS */
-
-.job-card {
-    background: #f8faff;
-    border: 1px solid #e1eaf5;
-    border-radius: 15px;
-    padding: 18px;
-    margin-bottom: 15px;
-    box-shadow: 0 4px 12px rgba(25, 50, 85, 0.04);
-}
-
-.job-card h3 {
-    margin: 0 0 12px;
-}
-
-.job-card p {
-    margin: 8px 0;
-    line-height: 1.6;
-    color: #40536e;
-}
-
-.job-card button {
-    width: auto;
-    display: inline-block;
-    padding: 9px 13px;
-    margin: 8px 5px 0 0;
-    font-size: 13px;
-    border-radius: 8px;
-}
-
-/* NOTIFICATION */
-
-#notification,
-.notification {
-    border-radius: 12px;
-}
-
-/* HIDDEN SECTIONS */
-
-[hidden] {
-    display: none !important;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 600px) {
-
-    header {
-        padding: 22px 12px;
-    }
-
-    header h1 {
-        font-size: 21px;
-    }
-
-    .container {
-        margin: 22px auto;
-        padding: 0 12px;
-    }
-
-    #loginPage {
-        margin: 25px auto;
-        padding: 23px 18px;
-    }
-
-    #dashboardPage h2 {
-        font-size: 21px;
-    }
-
-    .stats {
-        gap: 11px;
-    }
-
-    .stats button {
-        min-height: 125px;
-        padding: 15px 12px;
-        font-size: 13px;
-        border-radius: 15px;
-    }
-
-    .stats button strong {
-        font-size: 28px;
-    }
-
-    #trashBtn {
-        min-height: 85px;
-    }
-
-    #jobsPage {
-        padding: 15px;
-        border-radius: 15px;
-    }
-
-    .job-card {
-        padding: 14px;
-    }
-
-    #logoutBtn {
-        max-width: 100%;
-    }
-}
-
-/* =====================================
-   MM SATELLITE ADB - DARK PREMIUM UI
-===================================== */
-
-body {
-    background:
-        radial-gradient(ellipse at top left, #1b3158 0%, transparent 45%),
-        linear-gradient(145deg, #080f20, #101b32 55%, #0b1428);
-    color: #eaf1ff;
-    min-height: 100vh;
-}
-
-/* HEADER */
-
-header {
-    background: linear-gradient(120deg, #101c35, #172d50);
-    border-bottom: 1px solid rgba(115, 164, 255, 0.18);
-    box-shadow: 0 8px 35px rgba(0,0,0,.3);
-    padding: 28px 18px;
-}
-
-header h1 {
     color: #ffffff;
-    font-size: 25px;
-    letter-spacing: 1px;
-}
-
-header p {
-    color: #9db9e8;
-    margin-top: 8px;
-    letter-spacing: 1px;
-}
-
-/* MAIN CONTAINER */
-
-.container {
-    max-width: 950px;
-    margin: 35px auto;
-    padding: 0 16px;
-}
-
-/* HEADINGS */
-
-#dashboardPage h2,
-#jobsPage h2 {
-    color: #ffffff;
-    font-size: 25px;
-    letter-spacing: .3px;
     margin-bottom: 24px;
-}
-
-/* LOGIN CARD */
-
-#loginPage {
-    background: rgba(25, 43, 72, .92);
-    border: 1px solid rgba(132, 172, 255, .2);
-    border-radius: 22px;
-    padding: 30px;
-    box-shadow: 0 18px 55px rgba(0,0,0,.3);
-    color: #ffffff;
-}
-
-#loginPage h2 {
-    color: #ffffff;
-}
-
-#loginPage label {
-    color: #c4d5f2;
-}
-
-#loginPage input {
-    background: #101d34;
-    border: 1px solid #30496f;
-    color: #ffffff;
-    border-radius: 12px;
-}
-
-#loginPage input:focus {
-    border-color: #4c9aff;
-    box-shadow: 0 0 0 3px rgba(55,135,255,.15);
 }
 
 /* DASHBOARD CARDS */
@@ -472,6 +154,8 @@ header p {
     margin: 25px 0;
 }
 
+/* COMMON DASHBOARD BUTTON */
+
 .stats button {
     position: relative;
     overflow: hidden;
@@ -480,97 +164,126 @@ header p {
     padding: 23px 20px;
     text-align: left;
 
-    color: #dceaff;
-    background: linear-gradient(145deg, #1c3153, #142440);
+    background: #ffffff;
+    color: #071a38;
 
-    border: 1px solid rgba(126, 169, 255, .19);
+    border: 1px solid #e0e8f5;
     border-radius: 20px;
 
-    box-shadow:
-        0 12px 30px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,.18);
 
     font-size: 15px;
+    font-weight: 800;
     line-height: 1.5;
+    text-shadow: none;
     transition: .25s ease;
-}
-
-/* Card glow */
-
-.stats button::after {
-    content: "";
-    position: absolute;
-    width: 120px;
-    height: 120px;
-    right: -45px;
-    top: -45px;
-    border-radius: 50%;
-    background: rgba(65, 139, 255, .12);
-    filter: blur(3px);
-    pointer-events: none;
 }
 
 .stats button:hover {
     transform: translateY(-5px);
-    border-color: rgba(100, 165, 255, .65);
-    box-shadow: 0 15px 35px rgba(0,0,0,.35);
+    border-color: #8dbbff;
+    box-shadow: 0 15px 35px rgba(0,0,0,.28);
 }
 
-/* Number styling */
+/* LEFT COLOR STRIP */
+
+.stats button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: #398bff;
+}
+
+/* NUMBER STYLE */
 
 .stats button strong {
     display: block;
     font-size: 36px;
+    font-weight: 900;
     margin-top: 15px;
-    color: #70b4ff;
-    font-weight: 800;
 }
 
-/* Individual colors */
+/* NEW JOBS */
 
 #newJobsBtn {
-    border-left: 4px solid #3995ff;
+    background: linear-gradient(145deg, #ffffff, #eaf3ff);
+    border-left: 4px solid #398bff;
+}
+
+#newJobsBtn::before {
+    background: #398bff;
 }
 
 #newJobsBtn strong {
-    color: #65adff;
+    color: #2878c8;
 }
 
+/* ALL JOBS */
+
 #allJobsBtn {
-    border-left: 4px solid #a78bfa;
+    background: linear-gradient(145deg, #ffffff, #f0edff);
+    border-left: 4px solid #9172e8;
+}
+
+#allJobsBtn::before {
+    background: #9172e8;
 }
 
 #allJobsBtn strong {
-    color: #b9a2ff;
+    color: #7652c7;
 }
 
+/* PENDING JOBS */
+
 #pendingJobsBtn {
-    border-left: 4px solid #f5b942;
+    background: linear-gradient(145deg, #ffffff, #fff5e4);
+    border-left: 4px solid #efa92f;
+}
+
+#pendingJobsBtn::before {
+    background: #efa92f;
 }
 
 #pendingJobsBtn strong {
-    color: #ffcc65;
+    color: #a86b08;
 }
 
+/* COMPLETED JOBS */
+
 #completedJobsBtn {
-    border-left: 4px solid #36c99a;
+    background: linear-gradient(145deg, #ffffff, #e8f8f1);
+    border-left: 4px solid #28b984;
+}
+
+#completedJobsBtn::before {
+    background: #28b984;
 }
 
 #completedJobsBtn strong {
-    color: #51e0b1;
+    color: #16865e;
 }
+
+/* TRASH */
 
 #trashBtn {
     grid-column: 1 / -1;
     min-height: 110px;
-    border-left: 4px solid #b18aff;
+    background: linear-gradient(145deg, #ffffff, #f3edff);
+    border-left: 4px solid #9270d2;
+}
+
+#trashBtn::before {
+    background: #9270d2;
 }
 
 #trashBtn strong {
-    color: #c5a4ff;
+    color: #7952b5;
 }
 
-/* LOG OUT */
+/* LOGOUT BUTTON */
 
 #logoutBtn {
     display: block;
@@ -594,6 +307,7 @@ header p {
 
 #jobsPage h2 {
     color: #ffffff;
+    margin-top: 22px;
 }
 
 /* BACK BUTTON */
@@ -609,6 +323,10 @@ header p {
     box-shadow: none;
 }
 
+#backToDashboardBtn:hover {
+    background: #34547e;
+}
+
 /* JOB CARDS */
 
 .job-card {
@@ -618,27 +336,39 @@ header p {
     color: #e7efff;
     box-shadow: 0 8px 22px rgba(0,0,0,.18);
     padding: 18px;
+    margin-bottom: 15px;
 }
 
 .job-card h3 {
     color: #8ec2ff;
+    margin: 0 0 12px;
 }
 
 .job-card p {
     color: #c1d1e9;
     line-height: 1.7;
+    margin: 8px 0;
+}
+
+/* JOB CARD BUTTONS */
+
+.job-card button {
+    width: auto;
+    display: inline-block;
+    padding: 9px 13px;
+    margin: 8px 5px 0 0;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+/* NOTIFICATIONS */
+
+#notification,
+.notification {
+    border-radius: 12px;
 }
 
 /* GENERAL FORM ELEMENTS */
-
-input,
-select,
-textarea {
-    background: #101d34;
-    color: #ffffff;
-    border: 1px solid #344c70;
-    border-radius: 10px;
-}
 
 input:focus,
 select:focus,
@@ -647,23 +377,32 @@ textarea:focus {
     outline: none;
 }
 
-/* KEEP HIDDEN SECTIONS HIDDEN */
+/* HIDDEN SECTIONS */
 
 [hidden] {
     display: none !important;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
+
+    header {
+        padding: 22px 12px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
 
     .container {
         margin: 23px auto;
         padding: 0 12px;
     }
 
-    header h1 {
-        font-size: 21px;
+    #loginPage {
+        margin: 25px auto;
+        padding: 23px 18px;
     }
 
     #dashboardPage h2 {
@@ -691,6 +430,11 @@ textarea:focus {
 
     #jobsPage {
         padding: 15px;
+        border-radius: 15px;
+    }
+
+    .job-card {
+        padding: 14px;
     }
 
     #logoutBtn {
