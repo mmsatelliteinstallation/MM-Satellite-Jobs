@@ -21,6 +21,8 @@ import {
 // HTML elements
 const loginPage = document.getElementById("loginPage");
 const dashboardPage = document.getElementById("dashboardPage");
+const jobsPage = document.getElementById("jobsPage");
+
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const jobsList = document.getElementById("jobsList");
@@ -30,6 +32,9 @@ const newJobsBtn = document.getElementById("newJobsBtn");
 const pendingJobsBtn = document.getElementById("pendingJobsBtn");
 const completedJobsBtn = document.getElementById("completedJobsBtn");
 const trashBtn = document.getElementById("trashBtn");
+
+const backToDashboardBtn =
+    document.getElementById("backToDashboardBtn");
 
 let currentView = "new";
 let jobsRefreshTimer = null;
@@ -57,7 +62,6 @@ function getJobStage(job) {
 
 // Show notification at TOP of screen
 function showJobNotifications(message) {
-
     let area = document.getElementById("jobNotifications");
 
     if (!area) {
@@ -118,6 +122,7 @@ onAuthStateChanged(auth, async (user) => {
     if (user) {
         loginPage.hidden = true;
         dashboardPage.hidden = false;
+        jobsPage.hidden = true;
 
         currentView = "new";
 
@@ -134,6 +139,7 @@ onAuthStateChanged(auth, async (user) => {
     } else {
         loginPage.hidden = false;
         dashboardPage.hidden = true;
+        jobsPage.hidden = true;
 
         if (jobsRefreshTimer) {
             clearInterval(jobsRefreshTimer);
@@ -459,14 +465,12 @@ function checkNewJobs(newJobs) {
 
 // Check pending jobs scheduled for today
 function checkDuePendingJobs(pendingJobs) {
-
     const today = new Date();
 
     const todayString =
         `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
     pendingJobs.forEach(item => {
-
         const job = item.data;
         const jobId = item.id;
 
@@ -491,7 +495,6 @@ function checkDuePendingJobs(pendingJobs) {
 
 // Load jobs
 async function loadJobs() {
-
     if (loadInProgress) {
         loadAgain = true;
         return;
@@ -600,7 +603,6 @@ async function loadJobs() {
 
         // Group pending jobs by scheduled date
         if (currentView === "pending") {
-
             selectedJobs.sort((a, b) =>
                 String(a.data.scheduledDate || "")
                     .localeCompare(String(b.data.scheduledDate || ""))
@@ -643,30 +645,41 @@ async function loadJobs() {
     }
 }
 
+// Open selected jobs list
+function openJobsView(view) {
+    currentView = view;
+
+    dashboardPage.hidden = true;
+    jobsPage.hidden = false;
+
+    loadJobs();
+}
+
 // Dashboard buttons
 allJobsBtn.addEventListener("click", () => {
-    currentView = "all";
-    loadJobs();
+    openJobsView("all");
 });
 
 newJobsBtn.addEventListener("click", () => {
-    currentView = "new";
-    loadJobs();
+    openJobsView("new");
 });
 
 pendingJobsBtn.addEventListener("click", () => {
-    currentView = "pending";
-    loadJobs();
+    openJobsView("pending");
 });
 
 completedJobsBtn.addEventListener("click", () => {
-    currentView = "completed";
-    loadJobs();
+    openJobsView("completed");
 });
 
 trashBtn.addEventListener("click", () => {
-    currentView = "trash";
-    loadJobs();
+    openJobsView("trash");
+});
+
+// Return to dashboard
+backToDashboardBtn.addEventListener("click", () => {
+    jobsPage.hidden = true;
+    dashboardPage.hidden = false;
 });
 
 // Log Out
