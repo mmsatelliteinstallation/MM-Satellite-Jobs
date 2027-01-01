@@ -219,7 +219,7 @@ function createJobDetails(job) {
         const note = document.createElement("p");
 
         note.textContent = `වැඩ කළ ආකාරය: ${job.completionNote}`;
-        note.style.color = "#07549b";
+        note.style.color = "#FFD700";
         note.style.fontWeight = "bold";
 
         details.appendChild(note);
