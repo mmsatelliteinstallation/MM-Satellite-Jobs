@@ -1,76 +1,105 @@
 
 /* =====================================
-   MM SATELLITE ADB - PREMIUM DESIGN
+   MM SATELLITE - ADMIN PREMIUM DESIGN
+   Customer Form: White Theme
 ===================================== */
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
 
+/* =====================================
+   CUSTOMER FORM - WHITE THEME
+===================================== */
+
 body {
+    background: #ffffff;
+    color: #203653;
+    min-height: 100vh;
+}
+
+/* Customer page default form controls */
+body:not(:has(#loginPage)) input,
+body:not(:has(#loginPage)) select,
+body:not(:has(#loginPage)) textarea {
+    background: #ffffff;
+    color: #203653;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+body:not(:has(#loginPage)) label {
+    color: #203653;
+}
+
+/* =====================================
+   ADMIN ONLY - DARK BACKGROUND
+===================================== */
+
+body:has(#loginPage) {
     background:
         radial-gradient(ellipse at top left, #1b3158 0%, transparent 45%),
         linear-gradient(145deg, #080f20, #101b32 55%, #0b1428);
     color: #eaf1ff;
-    min-height: 100vh;
 }
 
-/* HEADER */
+/* ADMIN HEADER */
 
-header {
+body:has(#loginPage) header {
     background: linear-gradient(120deg, #101c35, #172d50);
-    border-bottom: 1px solid rgba(115, 164, 255, 0.18);
+    border-bottom: 1px solid rgba(115,164,255,.18);
     box-shadow: 0 8px 35px rgba(0,0,0,.3);
     padding: 28px 18px;
     text-align: center;
 }
 
-header h1 {
+body:has(#loginPage) header h1 {
     color: #ffffff;
     font-size: 25px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
-header p {
+body:has(#loginPage) header p {
     color: #9db9e8;
     margin-top: 8px;
     font-size: 14px;
 }
 
-/* MAIN CONTAINER */
+/* ADMIN CONTAINER */
 
-.container {
+body:has(#loginPage) .container {
     width: 100%;
     max-width: 950px;
     margin: 35px auto;
     padding: 0 16px;
 }
 
-/* HEADINGS */
+/* ADMIN HEADINGS */
 
-h2 {
+body:has(#loginPage) h2 {
     color: #ffffff;
     font-size: 25px;
     margin-bottom: 24px;
 }
 
-h3 {
+body:has(#loginPage) h3 {
     color: #8ec2ff;
     margin: 20px 0;
 }
 
-/* LOGIN PAGE */
+/* =====================================
+   ADMIN LOGIN
+===================================== */
 
 #loginPage {
     max-width: 420px;
     margin: 45px auto;
     padding: 30px;
-    background: rgba(25, 43, 72, .96);
-    border: 1px solid rgba(132, 172, 255, .2);
+    background: rgba(25,43,72,.96);
+    border: 1px solid rgba(132,172,255,.2);
     border-radius: 22px;
     box-shadow: 0 18px 55px rgba(0,0,0,.3);
     color: #ffffff;
@@ -81,60 +110,59 @@ h3 {
     text-align: center;
 }
 
-label {
+#loginPage label {
     display: block;
     margin: 15px 0 7px;
     font-weight: bold;
     color: #c4d5f2;
 }
 
-input,
-select,
-textarea {
+#loginPage input {
     width: 100%;
     padding: 13px;
     border: 1px solid #344c70;
     border-radius: 10px;
     font-size: 15px;
-    outline: none;
     background: #101d34;
     color: #ffffff;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
+#loginPage input:focus {
     border-color: #4c9aff;
     box-shadow: 0 0 0 3px rgba(55,135,255,.15);
 }
 
-/* GENERAL BUTTONS */
+/* =====================================
+   ADMIN BUTTONS
+===================================== */
 
-button {
+#loginPage button,
+#dashboardPage button,
+#jobsPage button {
+    cursor: pointer;
+    font-weight: bold;
+    transition: .25s ease;
+}
+
+#loginPage button {
     width: 100%;
     padding: 14px 16px;
     margin-top: 15px;
     border: none;
     border-radius: 12px;
-    background: linear-gradient(135deg, #2478e8, #1454b5);
-    color: white;
+    background: linear-gradient(135deg,#2478e8,#1454b5);
+    color: #ffffff;
     font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.25s ease;
-    box-shadow: 0 5px 12px rgba(36, 120, 232, 0.16);
 }
 
-button:hover {
+#loginPage button:hover,
+#jobsPage button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(36, 120, 232, 0.25);
 }
 
-button:active {
-    transform: scale(0.97);
-}
-
-/* DASHBOARD */
+/* =====================================
+   ADMIN DASHBOARD
+===================================== */
 
 #dashboardPage {
     background: transparent;
@@ -145,49 +173,42 @@ button:active {
     margin-bottom: 24px;
 }
 
-/* DASHBOARD CARDS */
-
-.stats {
+#dashboardPage .stats {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 17px;
     margin: 25px 0;
 }
 
-/* COMMON DASHBOARD BUTTON */
+/* WHITE DASHBOARD BUTTONS */
 
-.stats button {
+#dashboardPage .stats button {
     position: relative;
     overflow: hidden;
     min-height: 150px;
     margin: 0;
     padding: 23px 20px;
     text-align: left;
-
     background: #ffffff;
     color: #071a38;
-
     border: 1px solid #e0e8f5;
     border-radius: 20px;
-
     box-shadow: 0 10px 25px rgba(0,0,0,.18);
-
     font-size: 15px;
     font-weight: 800;
     line-height: 1.5;
     text-shadow: none;
-    transition: .25s ease;
 }
 
-.stats button:hover {
+#dashboardPage .stats button:hover {
     transform: translateY(-5px);
     border-color: #8dbbff;
     box-shadow: 0 15px 35px rgba(0,0,0,.28);
 }
 
-/* LEFT COLOR STRIP */
+/* COLOR STRIP */
 
-.stats button::before {
+#dashboardPage .stats button::before {
     content: "";
     position: absolute;
     top: 0;
@@ -197,9 +218,9 @@ button:active {
     background: #398bff;
 }
 
-/* NUMBER STYLE */
+/* NUMBERS */
 
-.stats button strong {
+#dashboardPage .stats button strong {
     display: block;
     font-size: 36px;
     font-weight: 900;
@@ -209,61 +230,61 @@ button:active {
 /* NEW JOBS */
 
 #newJobsBtn {
-    background: linear-gradient(145deg, #ffffff, #eaf3ff);
-    border-left: 4px solid #398bff;
+    background: linear-gradient(145deg,#ffffff,#eaf3ff) !important;
+    border-left: 4px solid #398bff !important;
 }
 
 #newJobsBtn::before {
-    background: #398bff;
+    background: #398bff !important;
 }
 
 #newJobsBtn strong {
-    color: #2878c8;
+    color: #2878c8 !important;
 }
 
 /* ALL JOBS */
 
 #allJobsBtn {
-    background: linear-gradient(145deg, #ffffff, #f0edff);
-    border-left: 4px solid #9172e8;
+    background: linear-gradient(145deg,#ffffff,#f0edff) !important;
+    border-left: 4px solid #9172e8 !important;
 }
 
 #allJobsBtn::before {
-    background: #9172e8;
+    background: #9172e8 !important;
 }
 
 #allJobsBtn strong {
-    color: #7652c7;
+    color: #7652c7 !important;
 }
 
 /* PENDING JOBS */
 
 #pendingJobsBtn {
-    background: linear-gradient(145deg, #ffffff, #fff5e4);
-    border-left: 4px solid #efa92f;
+    background: linear-gradient(145deg,#ffffff,#fff5e4) !important;
+    border-left: 4px solid #efa92f !important;
 }
 
 #pendingJobsBtn::before {
-    background: #efa92f;
+    background: #efa92f !important;
 }
 
 #pendingJobsBtn strong {
-    color: #a86b08;
+    color: #a86b08 !important;
 }
 
 /* COMPLETED JOBS */
 
 #completedJobsBtn {
-    background: linear-gradient(145deg, #ffffff, #e8f8f1);
-    border-left: 4px solid #28b984;
+    background: linear-gradient(145deg,#ffffff,#e8f8f1) !important;
+    border-left: 4px solid #28b984 !important;
 }
 
 #completedJobsBtn::before {
-    background: #28b984;
+    background: #28b984 !important;
 }
 
 #completedJobsBtn strong {
-    color: #16865e;
+    color: #16865e !important;
 }
 
 /* TRASH */
@@ -271,31 +292,34 @@ button:active {
 #trashBtn {
     grid-column: 1 / -1;
     min-height: 110px;
-    background: linear-gradient(145deg, #ffffff, #f3edff);
-    border-left: 4px solid #9270d2;
+    background: linear-gradient(145deg,#ffffff,#f3edff) !important;
+    border-left: 4px solid #9270d2 !important;
 }
 
 #trashBtn::before {
-    background: #9270d2;
+    background: #9270d2 !important;
 }
 
 #trashBtn strong {
-    color: #7952b5;
+    color: #7952b5 !important;
 }
 
-/* LOGOUT BUTTON */
+/* LOGOUT */
 
 #logoutBtn {
     display: block;
     max-width: 230px;
     margin: 35px auto;
-    background: linear-gradient(135deg, #e84b61, #a91f42);
+    background: linear-gradient(135deg,#e84b61,#a91f42) !important;
+    color: #ffffff !important;
     border: 1px solid rgba(255,255,255,.12);
     border-radius: 13px;
-    box-shadow: 0 8px 22px rgba(220,45,75,.2);
+    padding: 14px;
 }
 
-/* JOB LIST PAGE */
+/* =====================================
+   JOB LIST PAGE
+===================================== */
 
 #jobsPage {
     background: #14233c;
@@ -323,13 +347,9 @@ button:active {
     box-shadow: none;
 }
 
-#backToDashboardBtn:hover {
-    background: #34547e;
-}
-
 /* JOB CARDS */
 
-.job-card {
+#jobsPage .job-card {
     background: #1c304f;
     border: 1px solid rgba(132,172,255,.17);
     border-radius: 16px;
@@ -339,20 +359,18 @@ button:active {
     margin-bottom: 15px;
 }
 
-.job-card h3 {
+#jobsPage .job-card h3 {
     color: #8ec2ff;
     margin: 0 0 12px;
 }
 
-.job-card p {
+#jobsPage .job-card p {
     color: #c1d1e9;
     line-height: 1.7;
     margin: 8px 0;
 }
 
-/* JOB CARD BUTTONS */
-
-.job-card button {
+#jobsPage .job-card button {
     width: auto;
     display: inline-block;
     padding: 9px 13px;
@@ -368,34 +386,27 @@ button:active {
     border-radius: 12px;
 }
 
-/* GENERAL FORM ELEMENTS */
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: #4c9aff;
-    outline: none;
-}
-
 /* HIDDEN SECTIONS */
 
 [hidden] {
     display: none !important;
 }
 
-/* MOBILE RESPONSIVE */
+/* =====================================
+   MOBILE RESPONSIVE - ADMIN
+===================================== */
 
 @media (max-width: 600px) {
 
-    header {
+    body:has(#loginPage) header {
         padding: 22px 12px;
     }
 
-    header h1 {
+    body:has(#loginPage) header h1 {
         font-size: 21px;
     }
 
-    .container {
+    body:has(#loginPage) .container {
         margin: 23px auto;
         padding: 0 12px;
     }
@@ -409,18 +420,18 @@ textarea:focus {
         font-size: 22px;
     }
 
-    .stats {
+    #dashboardPage .stats {
         gap: 12px;
     }
 
-    .stats button {
+    #dashboardPage .stats button {
         min-height: 135px;
         padding: 17px 13px;
         font-size: 13px;
         border-radius: 16px;
     }
 
-    .stats button strong {
+    #dashboardPage .stats button strong {
         font-size: 31px;
     }
 
@@ -433,7 +444,7 @@ textarea:focus {
         border-radius: 15px;
     }
 
-    .job-card {
+    #jobsPage .job-card {
         padding: 14px;
     }
 
