@@ -450,3 +450,22 @@ body:not(:has(#loginPage)) {
 body:not(:has(#loginPage)) .container {
     background: #ffffff !important;
 }
+/* CUSTOMER FORM - WHITE INPUTS */
+body:not(:has(#loginPage)) input,
+body:not(:has(#loginPage)) select,
+body:not(:has(#loginPage)) textarea {
+    background: #ffffff !important;
+    color: #14294b !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+/* CUSTOMER FORM - DARK BLUE LABELS */
+body:not(:has(#loginPage)) label {
+    color: #14294b !important;
+}
+
+/* PLACEHOLDER TEXT */
+body:not(:has(#loginPage)) input::placeholder,
+body:not(:has(#loginPage)) textarea::placeholder {
+    color: #64748b !important;
+}
