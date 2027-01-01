@@ -469,3 +469,17 @@ body:not(:has(#loginPage)) input::placeholder,
 body:not(:has(#loginPage)) textarea::placeholder {
     color: #64748b !important;
 }
+footer {
+    width: 100%;
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 10px;
+    background: #ffffff;
+    color: #14294b;
+}
+
+footer p {
+    text-align: center;
+    color: #14294b;
+    margin: 8px 0;
+}
