@@ -327,25 +327,25 @@ button:active {
     background: #34547e;
 }
 
-/* JOB CARDS */
+/* JOB CARDS - WHITE BACKGROUND */
 
 .job-card {
-    background: #1c304f;
-    border: 1px solid rgba(132,172,255,.17);
+    background: #ffffff;
+    border: 1px solid #dce3ed;
     border-radius: 16px;
-    color: #e7efff;
-    box-shadow: 0 8px 22px rgba(0,0,0,.18);
+    color: #14294b;
+    box-shadow: 0 8px 22px rgba(0,0,0,.10);
     padding: 18px;
     margin-bottom: 15px;
 }
 
 .job-card h3 {
-    color: #8ec2ff;
+    color: #14294b;
     margin: 0 0 12px;
 }
 
 .job-card p {
-    color: #c1d1e9;
+    color: #14294b;
     line-height: 1.7;
     margin: 8px 0;
 }
