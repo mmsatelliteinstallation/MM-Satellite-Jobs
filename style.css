@@ -452,3 +452,12 @@ body:has(#loginPage) h3 {
         max-width: 100%;
     }
 }
+/* CUSTOMER FORM - WHITE BACKGROUND ONLY */
+body:not(:has(#loginPage)) {
+    background: #ffffff !important;
+    color: #1e293b;
+}
+
+body:not(:has(#loginPage)) .container {
+    background: #ffffff !important;
+}
